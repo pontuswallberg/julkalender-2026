@@ -29,6 +29,8 @@
   const modalBackdropEl = document.getElementById("movie-modal");
   const modalDialogEl = modalBackdropEl.querySelector(".modal-dialog");
   const modalCloseBtn = document.getElementById("modal-close");
+  const modalPosterWrapEl = document.getElementById("modal-poster-wrap");
+  const modalPosterEl = document.getElementById("modal-poster");
   const modalDateEl = document.getElementById("modal-date");
   const modalTitleEl = document.getElementById("modal-title");
   const modalMetaEl = document.getElementById("modal-meta");
@@ -44,10 +46,10 @@
   let activeTooltipDoor = null;
 
   /* --------------------------------------------------------------------------
-     Stockholm Date & Preview Mode Calculation
+     Date & Preview Mode Calculation (Sweden time, Europe/Stockholm IANA zone)
      -------------------------------------------------------------------------- */
 
-  function getStockholmDateParts(now = new Date()) {
+  function getLocalSwedenDateParts(now = new Date()) {
     const formatter = new Intl.DateTimeFormat("sv-SE", {
       timeZone: TIME_ZONE,
       year: "numeric",
@@ -108,15 +110,15 @@
       };
     }
 
-    // Live Stockholm time
-    const sthlm = getStockholmDateParts();
+    // Live calendar date
+    const today = getLocalSwedenDateParts();
 
     if (
-      sthlm.year < TARGET_YEAR ||
-      (sthlm.year === TARGET_YEAR && sthlm.month < TARGET_MONTH)
+      today.year < TARGET_YEAR ||
+      (today.year === TARGET_YEAR && today.month < TARGET_MONTH)
     ) {
       const targetUtc = Date.UTC(TARGET_YEAR, TARGET_MONTH - 1, 1);
-      const todayUtc = Date.UTC(sthlm.year, sthlm.month - 1, sthlm.day);
+      const todayUtc = Date.UTC(today.year, today.month - 1, today.day);
       const daysUntil = Math.max(
         1,
         Math.round((targetUtc - todayUtc) / 86400000),
@@ -132,13 +134,13 @@
       };
     }
 
-    if (sthlm.year === TARGET_YEAR && sthlm.month === TARGET_MONTH) {
-      const unlockedMaxDay = Math.min(sthlm.day, 24);
-      const todayDay = sthlm.day <= 24 ? sthlm.day : null;
+    if (today.year === TARGET_YEAR && today.month === TARGET_MONTH) {
+      const unlockedMaxDay = Math.min(today.day, 24);
+      const todayDay = today.day <= 24 ? today.day : null;
       const statusText =
-        sthlm.day <= 24
-          ? `December ${sthlm.day}, ${TARGET_YEAR} · Door ${sthlm.day} is ready to open`
-          : `God Jul! All 24 doors for ${TARGET_YEAR} are unlocked`;
+        today.day <= 24
+          ? `December ${today.day}, ${TARGET_YEAR} · Door ${today.day} is ready to open`
+          : `Merry Christmas! All 24 doors for ${TARGET_YEAR} are unlocked`;
 
       return {
         unlockedMaxDay,
@@ -287,34 +289,37 @@
     const inner = document.createElement("span");
     inner.className = "door-inner";
 
-    // Back (parchment interior)
-    const back = document.createElement("span");
-    back.className = "door-back";
-    back.setAttribute("aria-hidden", "true");
+    // Only render the parchment movie card for unlocked doors so locked doors never leak spoilers
+    if (unlocked) {
+      const back = document.createElement("span");
+      back.className = "door-back";
+      back.setAttribute("aria-hidden", "true");
 
-    const backTop = document.createElement("span");
-    backTop.className = "door-back-top";
+      const backTop = document.createElement("span");
+      backTop.className = "door-back-top";
 
-    const backDay = document.createElement("span");
-    backDay.className = "door-back-day";
-    backDay.textContent = isFinale ? "24 ✦" : String(day);
+      const backDay = document.createElement("span");
+      backDay.className = "door-back-day";
+      backDay.textContent = isFinale ? "24 ✦" : String(day);
 
-    const watchedBadge = document.createElement("span");
-    watchedBadge.className = "door-watched-badge";
-    watchedBadge.textContent = "✓";
-    watchedBadge.title = "Watched";
+      const watchedBadge = document.createElement("span");
+      watchedBadge.className = "door-watched-badge";
+      watchedBadge.textContent = "✓";
+      watchedBadge.title = "Watched";
 
-    backTop.append(backDay, watchedBadge);
+      backTop.append(backDay, watchedBadge);
 
-    const backTitle = document.createElement("span");
-    backTitle.className = "door-back-title";
-    backTitle.textContent = movie.title;
+      const backTitle = document.createElement("span");
+      backTitle.className = "door-back-title";
+      backTitle.textContent = movie.title;
 
-    const backYear = document.createElement("span");
-    backYear.className = "door-back-year";
-    backYear.textContent = String(movie.year);
+      const backYear = document.createElement("span");
+      backYear.className = "door-back-year";
+      backYear.textContent = String(movie.year);
 
-    back.append(backTop, backTitle, backYear);
+      back.append(backTop, backTitle, backYear);
+      inner.appendChild(back);
+    }
 
     // Front (hinged door cover)
     const front = document.createElement("span");
@@ -338,16 +343,16 @@
     } else if (isFinale) {
       const sub = document.createElement("span");
       sub.className = "door-subtag";
-      sub.textContent = "Julafton";
+      sub.textContent = "Christmas Eve";
       front.appendChild(sub);
     } else if (day === 13) {
       const sub = document.createElement("span");
       sub.className = "door-subtag";
-      sub.textContent = "Lucia";
+      sub.textContent = "St. Lucia";
       front.appendChild(sub);
     }
 
-    inner.append(back, front);
+    inner.appendChild(front);
     btn.appendChild(inner);
 
     // Tooltip for locked doors
@@ -412,13 +417,11 @@
      -------------------------------------------------------------------------- */
 
   function triggerLockedFeedback(btn, day) {
-    // Clear any previously open tooltip
     if (activeTooltipDoor && activeTooltipDoor !== btn) {
       activeTooltipDoor.classList.remove("show-tooltip", "is-shaking");
     }
     window.clearTimeout(activeTooltipTimeout);
 
-    // Restart shake cleanly
     btn.classList.remove("is-shaking");
     void btn.offsetWidth;
     btn.classList.add("is-shaking", "show-tooltip");
@@ -457,14 +460,64 @@
   }
 
   /* --------------------------------------------------------------------------
-     Movie Detail Modal
+     Movie Detail Modal & Poster Handling
      -------------------------------------------------------------------------- */
+
+  function hideModalPoster() {
+    modalPosterEl.onload = null;
+    modalPosterEl.onerror = null;
+    modalPosterEl.classList.remove("is-loaded");
+    modalPosterEl.removeAttribute("src");
+    modalPosterEl.alt = "";
+    modalPosterWrapEl.hidden = true;
+    modalDialogEl.classList.remove("has-poster");
+  }
+
+  function loadModalPoster(movie) {
+    const posterUrl =
+      typeof movie.poster === "string" ? movie.poster.trim() : "";
+
+    if (!posterUrl) {
+      hideModalPoster();
+      return;
+    }
+
+    const requestDay = movie.day;
+
+    modalPosterEl.onload = null;
+    modalPosterEl.onerror = null;
+    modalPosterEl.classList.remove("is-loaded");
+    modalPosterEl.removeAttribute("src");
+    modalPosterEl.alt = `${movie.title} (${movie.year}) poster`;
+
+    modalPosterWrapEl.hidden = false;
+    modalDialogEl.classList.add("has-poster");
+
+    modalPosterEl.onload = () => {
+      if (activeModalDay !== requestDay) return;
+      modalPosterEl.classList.add("is-loaded");
+    };
+
+    modalPosterEl.onerror = () => {
+      if (activeModalDay !== requestDay) return;
+      hideModalPoster();
+    };
+
+    modalPosterEl.src = posterUrl;
+
+    // Handle images already satisfied from browser cache
+    if (modalPosterEl.complete && modalPosterEl.naturalWidth > 0) {
+      modalPosterEl.classList.add("is-loaded");
+    }
+  }
 
   function openModal(day) {
     const movie = movieByDay.get(day);
     if (!movie) return;
 
     activeModalDay = day;
+
+    loadModalPoster(movie);
 
     const dateLine = movie.specialLabel
       ? `December ${movie.day} · ${movie.specialLabel}`
@@ -476,7 +529,6 @@
     modalPitchEl.textContent = movie.pitch;
     modalPlatformEl.textContent = movie.whereToWatch;
 
-    // Render genre pills
     modalGenresEl.textContent = "";
     movie.genres.forEach((genre) => {
       const tag = document.createElement("span");
@@ -485,7 +537,6 @@
       modalGenresEl.appendChild(tag);
     });
 
-    // Direct YouTube search link (no API key required)
     const searchQuery = encodeURIComponent(
       `${movie.title} ${movie.year} official trailer`,
     );

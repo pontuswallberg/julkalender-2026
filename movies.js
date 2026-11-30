@@ -1,0 +1,266 @@
+/**
+ * Calendar configuration & movie lineup for December 2026.
+ * To reuse in future years, update `year`, `storageKey`, and the `MOVIES` list.
+ */
+
+const CALENDAR_CONFIG = {
+  year: 2026,
+  month: 12,
+  timeZone: "Europe/Stockholm",
+  storageKey: "julkalender_2026_v1",
+
+  // Deterministic visual layout on the 24-door grid (6x4 desktop, 4x6 tablet, 3x8 mobile).
+  // Door 1 is tucked into row 2; Door 24 sits near the heart of the calendar.
+  doorOrder: [
+    14, 3, 19, 8, 22, 11, 6, 17, 1, 20, 4, 15, 23, 9, 24, 12, 7, 18, 2, 16, 5,
+    21, 13, 10,
+  ],
+};
+
+const MOVIES = [
+  {
+    day: 1,
+    title: "Elf",
+    year: 2003,
+    runtime: "1h 37m",
+    genres: ["Comedy", "Family", "Fantasy"],
+    whereToWatch: "Disney+ / Netflix / Prime Video",
+    pitch:
+      "Raised as an oversized elf at the North Pole, endlessly cheerful Buddy heads to New York City to find his biological father and remind a cynical world how Christmas works.",
+  },
+  {
+    day: 2,
+    title: "The Man with the Bag",
+    year: 2026,
+    runtime: "1h 51m",
+    genres: ["Action", "Comedy", "Family"],
+    whereToWatch: "Prime Video",
+    pitch:
+      "When Santa's iconic magic sack is swiped by a rogue elf, St. Nick recruits a sharp-witted former thief from the naughty list to pull off a holiday heist and save Christmas.",
+  },
+  {
+    day: 3,
+    title: "That Christmas",
+    year: 2024,
+    runtime: "1h 31m",
+    genres: ["Animation", "Comedy", "Family"],
+    whereToWatch: "Netflix",
+    pitch:
+      "An unforgettable blizzard hits a charming English seaside town, tangling up family plans, school plays, and even Santa's own schedule in a big-hearted holiday fable.",
+  },
+  {
+    day: 4,
+    title: "Die Hard",
+    year: 1988,
+    runtime: "2h 12m",
+    genres: ["Action", "Thriller"],
+    whereToWatch: "Apple TV (Owned)",
+    pitch:
+      "Visiting Los Angeles for his estranged wife's office Christmas party, NYPD cop John McClane becomes the lone obstacle when armed intruders lock down Nakatomi Plaza.",
+  },
+  {
+    day: 5,
+    title: "Home Alone",
+    year: 1990,
+    runtime: "1h 43m",
+    genres: ["Comedy", "Family"],
+    whereToWatch: "Apple TV (Owned)",
+    pitch:
+      "Accidentally left behind while his huge family flies to Paris, eight-year-old Kevin defends his suburban home from two bumbling burglars with gloriously inventive traps.",
+  },
+  {
+    day: 6,
+    specialLabel: "Andra advent",
+    title: "The Holiday",
+    year: 2006,
+    runtime: "2h 16m",
+    genres: ["Romance", "Comedy"],
+    whereToWatch: "Prime Video",
+    pitch:
+      "Needing a fresh start before Christmas, two heartbroken strangers swap homes between a snowy Surrey cottage and a sunny Los Angeles villa—and unexpectedly find new warmth.",
+  },
+  {
+    day: 7,
+    title: "8-Bit Christmas",
+    year: 2021,
+    runtime: "1h 37m",
+    genres: ["Comedy", "Family", "Nostalgia"],
+    whereToWatch: "HBO Max",
+    pitch:
+      "In late-1980s suburban Chicago, a determined ten-year-old schemes with his friends on an epic, laugh-out-loud quest to score the ultimate Christmas gift: a Nintendo Entertainment System.",
+  },
+  {
+    day: 8,
+    title: "In a Holidaze",
+    year: 2026,
+    runtime: "1h 47m",
+    genres: ["Romance", "Comedy", "Fantasy"],
+    whereToWatch: "Netflix",
+    pitch:
+      "After a disastrous romantic misstep at her family's beloved snowy cabin, a twentysomething finds herself caught in a festive time loop until she figures out what truly makes her happy.",
+  },
+  {
+    day: 9,
+    title: "While You Were Sleeping",
+    year: 1995,
+    runtime: "1h 43m",
+    genres: ["Romance", "Comedy"],
+    whereToWatch: "Disney+",
+    pitch:
+      "After rescuing her commuter crush from an oncoming train, a lonely Chicago transit worker is mistaken for his fiancée by his chaotic, lovable family over the holidays.",
+  },
+  {
+    day: 10,
+    title: "The Santa Clause",
+    year: 1994,
+    runtime: "1h 37m",
+    genres: ["Comedy", "Family", "Fantasy"],
+    whereToWatch: "Disney+",
+    pitch:
+      "An ordinary, skeptical dad accidentally triggers a magical fine-print contract on Christmas Eve—and slowly discovers he has been drafted as the new Santa Claus.",
+  },
+  {
+    day: 11,
+    title: "Ogifta par",
+    year: 1997,
+    runtime: "1h 26m",
+    genres: ["Swedish", "Comedy", "Drama"],
+    whereToWatch: "SF Anytime (Owned)",
+    pitch:
+      "Two contrasting couples retreat to a winter cabin for a cozy Christmas together, where simmering tensions and razor-sharp Swedish humor quickly unravel the holiday peace.",
+  },
+  {
+    day: 12,
+    title: "Home Alone 2: Lost in New York",
+    year: 1992,
+    runtime: "2h 00m",
+    genres: ["Comedy", "Family", "Adventure"],
+    whereToWatch: "Apple TV (Owned)",
+    pitch:
+      "Boarding the wrong flight lands Kevin solo in Manhattan with his dad's credit card, a luxury suite at the Plaza Hotel, and an inevitable holiday rematch with the Wet Bandits.",
+  },
+  {
+    day: 13,
+    specialLabel: "Lucia · Tredje advent",
+    title: "The Muppet Christmas Carol",
+    year: 1992,
+    runtime: "1h 25m",
+    genres: ["Musical", "Family", "Comedy"],
+    whereToWatch: "Disney+",
+    pitch:
+      "Michael Caine plays Ebenezer Scrooge with total sincerity opposite Gonzo, Kermit, and the Muppets in one of the warmest, wittiest retellings of Dickens' classic ever filmed.",
+  },
+  {
+    day: 14,
+    title: "The Family Stone",
+    year: 2005,
+    runtime: "1h 43m",
+    genres: ["Comedy", "Drama", "Romance"],
+    whereToWatch: "Disney+",
+    pitch:
+      "An uptight Manhattan executive spends Christmas with her boyfriend's bohemian, tightly knit New England family, sparking a messy, heartfelt weekend of clashes and surprises.",
+  },
+  {
+    day: 15,
+    title: "Groundhog Day",
+    year: 1993,
+    runtime: "1h 41m",
+    genres: ["Comedy", "Fantasy", "Romance"],
+    whereToWatch: "Apple TV (Owned)",
+    pitch:
+      "A grumpy TV weatherman sent to cover a snowy small-town festival wakes up trapped in the same winter morning over and over, forced to rethink how he treats everyone around him.",
+  },
+  {
+    day: 16,
+    title: "Tokyo Godfathers",
+    year: 2003,
+    runtime: "1h 32m",
+    genres: ["Animation", "Drama", "Comedy"],
+    whereToWatch: "Rent / Buy (Apple TV, Prime)",
+    pitch:
+      "On a snowy Christmas Eve in Tokyo, three homeless friends discover an abandoned newborn and embark on a funny, miraculous overnight journey across the city to find her parents.",
+  },
+  {
+    day: 17,
+    title: "The Holdovers",
+    year: 2023,
+    runtime: "2h 13m",
+    genres: ["Comedy", "Drama"],
+    whereToWatch: "Rent / Buy (Apple TV, SF Anytime, Prime)",
+    pitch:
+      "Snowed in at a 1970 New England boarding school over winter break, a curmudgeonly history teacher, a sharp troubled student, and the grieving head cook form an unlikely bond.",
+  },
+  {
+    day: 18,
+    title: "En underbar jävla jul",
+    year: 2015,
+    runtime: "1h 48m",
+    genres: ["Swedish", "Comedy", "Drama"],
+    whereToWatch: "Netflix",
+    pitch:
+      "Simon and Oscar invite both of their traditional families over for Christmas Eve with one huge piece of news to share—if they can survive the festive chaos long enough to tell them.",
+  },
+  {
+    day: 19,
+    title: "National Lampoon's Christmas Vacation",
+    year: 1989,
+    runtime: "1h 37m",
+    genres: ["Comedy", "Classic"],
+    whereToWatch: "Apple TV (Owned)",
+    pitch:
+      "Clark Griswold is dead set on giving his family a picture-perfect, old-fashioned Christmas, only to battle 25,000 stubborn twinkle lights, wild relatives, and escalating disasters.",
+  },
+  {
+    day: 20,
+    specialLabel: "Fjärde advent",
+    title: "White Christmas",
+    year: 1954,
+    runtime: "2h 00m",
+    genres: ["Musical", "Romance", "Classic"],
+    whereToWatch: "Rent / Buy (Prime, YouTube, Google Play)",
+    pitch:
+      "A pair of wartime buddies turned song-and-dance stars team up with a talented sister act to save a struggling Vermont inn—and hope for a snowfall just in time for Christmas.",
+  },
+  {
+    day: 21,
+    title: "How the Grinch Stole Christmas",
+    year: 2000,
+    runtime: "1h 44m",
+    genres: ["Fantasy", "Comedy", "Family"],
+    whereToWatch: "Disney+ / Netflix",
+    pitch:
+      "A delightfully theatrical green recluse plots to swipe every last ribbon and roast beast from Whoville, until one curious little Who challenges his whole view of the season.",
+  },
+  {
+    day: 22,
+    title: "Love Actually",
+    year: 2003,
+    runtime: "2h 15m",
+    genres: ["Romance", "Comedy", "Drama"],
+    whereToWatch: "Apple TV (Owned)",
+    pitch:
+      "Across a twinkling London in the five weeks leading up to Christmas, nine overlapping stories trace awkward crushes, steadfast friendships, heartbreak, and grand romantic gestures.",
+  },
+  {
+    day: 23,
+    specialLabel: "Uppesittarkväll",
+    title: "Tomten är far till alla barnen",
+    year: 1999,
+    runtime: "1h 35m",
+    genres: ["Swedish", "Dark Comedy"],
+    whereToWatch: "Netflix / Prime Video",
+    pitch:
+      "Sara invites all of her ex-husbands and their new families for a harmonious Swedish Christmas Eve—until one unexpected dinner announcement turns the evening into glorious mayhem.",
+  },
+  {
+    day: 24,
+    specialLabel: "Julafton",
+    title: "Sagan om Karl-Bertil Jonssons julafton",
+    year: 2021,
+    runtime: "1h 44m",
+    genres: ["Swedish", "Family", "Drama"],
+    whereToWatch: "Netflix (or free on Cineasterna)",
+    pitch:
+      "Inspired by Robin Hood and Tage Danielsson's beloved Swedish classic, fourteen-year-old Karl-Bertil takes a holiday post-office job and quietly redistributes luxury Christmas parcels to the poor.",
+  },
+];

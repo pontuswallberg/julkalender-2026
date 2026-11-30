@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Julkalender 2026 · Family Christmas Movie Calendar</title>
+  <meta name="description" content="24 cozy Christmas movies from December 1 to Julafton, December 24, 2026.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132a20'/%3E%3Cpath d='M32 10l4.6 13.8H51l-11.6 8.4 4.4 13.8L32 37.6 20.2 46l4.4-13.8L13 23.8h14.4z' fill='%23d4af63'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <!-- Shown ONLY when ?preview=true or ?day=N is in the URL -->
+    <div id="preview-banner" class="preview-banner" hidden>
+      <span id="preview-label">Preview mode active</span>
+      <div class="preview-actions">
+        <button type="button" id="reset-progress-btn" class="preview-btn">Reset progress</button>
+        <a id="exit-preview-link" class="preview-btn" href="./">Live view</a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <p class="eyebrow">December 1 – 24 · 2026</p>
+      <h1 class="site-title">Julkalender</h1>
+      <p class="site-subtitle">Twenty-four winter films to count down to Julafton</p>
+
+      <div class="status-strip">
+        <p id="date-status" class="date-status">Checking Sweden time…</p>
+        <div class="progress-block" aria-label="Calendar progress">
+          <div class="progress-counts">
+            <span id="opened-count">0 / 24 opened</span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span id="watched-count">0 watched</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="calendar-frame" aria-label="Christmas Movie Advent Calendar">
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Doors unlock daily at midnight (Stockholm time) · God Jul</p>
+    </footer>
+  </div>
+
+  <!-- Screen reader announcements for locked doors & watched toggles -->
+  <div id="sr-status" class="sr-only" aria-live="polite"></div>
+
+  <!-- Movie Detail Modal -->
+  <div id="movie-modal" class="modal-backdrop" hidden>
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-pitch"
+      tabindex="-1"
+    >
+      <button type="button" id="modal-close" class="modal-close" aria-label="Close movie details">
+        <span aria-hidden="true">&times;</span>
+      </button>
+
+      <div class="modal-ornament" aria-hidden="true">✦</div>
+      <p id="modal-date" class="modal-date"></p>
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p id="modal-meta" class="modal-meta"></p>
+
+      <div id="modal-genres" class="genre-list"></div>
+
+      <p id="modal-pitch" class="modal-pitch"></p>
+
+      <div class="watch-box">
+        <span class="watch-label">Where to watch</span>
+        <span id="modal-platform" class="watch-platform"></span>
+      </div>
+
+      <div class="modal-actions">
+        <a
+          id="modal-trailer"
+          class="btn btn-primary"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Watch Trailer
+        </a>
+        <button type="button" id="modal-watch-toggle" class="btn btn-secondary" aria-pressed="false">
+          Mark as Watched
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./movies.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
